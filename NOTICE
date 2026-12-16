@@ -1,0 +1,35 @@
+Factorial separation in Lean 4
+Project author and responsible maintainer: Chris Tavolieri.
+Release prepared 16 December 2026.
+ChatGPT (OpenAI Codex) generated the new proof code, supporting checks and
+documentation. Code is provided under Apache-2.0. See LICENSE. No endorsement,
+claim of mathematical priority, or independent peer review is implied.
+
+The statement in Solution.lean follows The Formal Conjectures Authors,
+Copyright 2026 The Formal Conjectures Authors, Apache License 2.0.
+The source of the question is listed in verification/statement.txt.
+We keep the mathematical signature, omit repository annotations, replace
+the imports, and supply a separate proof.
+
+This distribution incorporates parts of Alex Berish's software
+"A Lean 4 proof of the Brocard–Ramanujan problem (Erdős 398)", v1.0.0,
+15 December 2026, DOI 10.5281/zenodo.25234335, under Apache-2.0.
+The full upstream notice is retained in review/Berish-NOTICE.txt.
+https://github.com/alex-berish/maths/tree/main/brocard-ramanujan
+
+Brocard/FiberLocal.lean and Brocard/FiberGlobal.lean are unchanged.
+Brocard/Weight.lean exposes auxiliary lemmas and extends cost_upper down
+to 2048. Brocard/Sharp.lean exposes log_on_range. Height.lean isolates a
+proof term from Berish's Solution.lean. SquareLarge.lean, CubeLarge.lean
+and PrimeLarge.lean adapt the weight and logarithm arguments for the
+respective displacement families. review/Replay.lean adapts the standalone
+verifier for the two present targets and checks the square intervals.
+The Lake manifest now pins the dependencies for Lean 4.36.0.
+
+The 806 OpenAI modules in OAI/ come from that distribution.
+43 have compatibility edits recorded in PORTING.md and review/port.diff.
+See OAI/LICENSE and upstream-files.txt.
+https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean
+
+The project documentation cites Kika Zen-U Hotta's preprint for
+the same mathematical statement. That preprint is not distributed here.

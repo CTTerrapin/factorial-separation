@@ -1,0 +1,6 @@
+SHA-256 of the two local Lean 4.36.0 exports, 16 December 2026.
+Run review/check_exports.sh after building to regenerate local exports.
+Serialization order can depend on build details. These hashes identify this run.
+
+Challenge.ndjson    2599385 bytes    6b4b300136c1440e029564a3ed2c30335c85902b3a004062be8df4c78527575b
+RegistrySolution.ndjson    1263206514 bytes    4fd6037c5fe4a2ee091b6486a39db35d67e60e11a7f086d4e8378ef4cd8e89ff

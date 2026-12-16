@@ -1,0 +1,6 @@
+Exporting Challenge
+Exporting RegistrySolution
+Statement comparison passed: #[FactorialSeparation.separation, FactorialSeparation.brocard_pairs]
+Axiom check passed. Permitted: #[propext, Quot.sound, Classical.choice]
+Replaying the exported proof with the Lean kernel.
+Lean default kernel accepts the solution

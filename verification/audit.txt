@@ -1,0 +1,13 @@
+Arxiv.«2610.25661».factorial_separation (n m k : ℕ) (hn : 8 ≤ n) (hm : 2 ≤ m) (hk : 2 ≤ k) :
+  ↑n < |↑n.factorial - ↑m ^ k|
+Separation.signed_height : Brocard.FiberCalc.SignedBound
+Separation.brocard_pairs (n m : ℕ) : n.factorial + 1 = m ^ 2 ↔ n = 4 ∧ m = 5 ∨ n = 5 ∧ m = 11 ∨ n = 7 ∧ m = 71
+'OAI.NumberTheory.Beal.Spectral.inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.signed_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.of_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arxiv.«2610.25661».factorial_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.brocard_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+FactorialSeparation.separation (n m k : ℕ) (hn : 8 ≤ n) (hm : 2 ≤ m) (hk : 2 ≤ k) : ↑n < |↑n.factorial - ↑m ^ k|
+FactorialSeparation.brocard_pairs (n m : ℕ) : n.factorial + 1 = m ^ 2 ↔ n = 4 ∧ m = 5 ∨ n = 5 ∧ m = 11 ∨ n = 7 ∧ m = 71
+'FactorialSeparation.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorialSeparation.brocard_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]

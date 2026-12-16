@@ -1,0 +1,968 @@
+--- a/OAI/NumberTheory/ABC/Witt/Basic.lean
++++ b/OAI/NumberTheory/ABC/Witt/Basic.lean
+@@ -213,7 +213,7 @@
+     ∃ z, x = ofFull (verschiebung^[n] z) := by
+   constructor
+   · intro h
+-    refine ⟨⟨fun k => (mathEquiv x).out.coeff (k+n)⟩, ?_⟩
++    refine ⟨WittVector.mk p (fun k => (mathEquiv x).out.coeff (k+n)), ?_⟩
+     ext ⟨j, hj⟩
+     rw [slot_ofFull]
+     by_cases hj' : j < n
+@@ -333,3 +333,5 @@
+ end
+ 
+ end OAI.NumberTheory.ABC.Witt.W
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Beal/Bose/Measure.lean
++++ b/OAI/NumberTheory/Beal/Bose/Measure.lean
+@@ -152,7 +152,6 @@
+   rw [ν, Measure.map_apply (by fun_prop) measurableSet_Ioc, ← h.Ioc_eq]
+   apply measure_congr
+   filter_upwards [h.pos] with z hz
+-  apply propext
+   change log (z / b) ∈ Ioc x y ↔ z ∈ Ioc (b * exp x) (b * exp y)
+   rw [mem_Ioc, mem_Ioc, lt_log_iff_exp_lt (div_pos hz hb), log_le_iff_le_exp (div_pos hz hb),
+     lt_div_iff₀' hb, div_le_iff₀' hb]
+@@ -207,3 +206,5 @@
+ 
+ end Radial
+ end OAI.NumberTheory.Beal.LocalModel.BoseImpl
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Beal/Bose/Newton.lean
++++ b/OAI/NumberTheory/Beal/Bose/Newton.lean
+@@ -48,11 +48,11 @@
+     (hk : ∀ v ≠ w, ∃ d, t d v = 0) :
+     ∃ g ∈ M.space, L.av (g w) = exp (-(Fintype.card D * s)) ∧ ∀ v ≠ w, g v = 0 := by
+   refine ⟨∏ d, u • t d, hM.subring.prod_mem (fun d _ => ht d), ?_, ?_⟩
+-  · rw [prod_apply, map_prod]
++  · rw [Finset.prod_apply, map_prod]
+     simp [hnorm, hu, ← exp_nat_mul]
+   · intro v hv
+     obtain ⟨d, hd⟩ := hk v hv
+-    rw [prod_apply]
++    rw [Finset.prod_apply]
+     exact prod_eq_zero (mem_univ d) (by simp [hd])
+ 
+ private theorem factor_mem {y : X → L.K} (hy : u • y ∈ M.space)
+@@ -140,3 +140,5 @@
+     exact ⟨⟨i, ⟨_, hi⟩⟩, sub_self _⟩
+ 
+ end OAI.NumberTheory.Beal.BoseSlice
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Beal/Calibration/MoveCosts.lean
++++ b/OAI/NumberTheory/Beal/Calibration/MoveCosts.lean
+@@ -241,7 +241,7 @@
+     intro hz
+     exact hne (by simp [liftedL, corr, hz])
+   · left
+-    simpa [liftedL, one_apply] using hne
++    simpa [liftedL, Matrix.one_apply] using hne
+ 
+ end
+ 
+@@ -320,7 +320,7 @@
+     ∃ V : (Act.xOnly M h).Vol w, V.pred = ∑ σ, P σ := by
+   have hmat (σ : K →+* ℂ) : (Act.xOnly M h).mat.map (emb σ) =
+       fromBlocks (M.map (emb σ)) ((0 : ℝ) • M.map (emb σ)) 0 1 := by
+-    ext (i | i) (j | j) <;> simp [Act.xOnly, one_apply, apply_ite (emb σ)]
++    ext (i | i) (j | j) <;> simp [Act.xOnly, Matrix.one_apply, apply_ite (emb σ)]
+   simpa using exists_lift (Act.xOnly M h) w 0 h r (fun σ => M.map (emb σ)) P
+     hmat (det_map M hdet) rfl (by simp) hi hr hpred
+ 
+@@ -369,7 +369,7 @@
+ 
+ lemma rows_cipher :
+     (cipher s).map (emb σ) = fromRows (C s σ) (Y s) := by
+-  ext (i | i) (j | j) <;> simp [cipher, C, Y, linear, one_apply, apply_ite (emb σ)]
++  ext (i | i) (j | j) <;> simp [cipher, C, Y, linear, Matrix.one_apply, apply_ite (emb σ)]
+ 
+ lemma proj_eq :
+     proj s σ = fromCols (H s σ) (s.Xi σ)⁻¹ := by
+@@ -449,7 +449,7 @@
+ lemma basisA_det : (basisA s v σ).det = 1 := det_map _ (cipherFlag_det s v) σ
+ 
+ lemma basisA_head : (basisA s v σ).submatrix Sum.inl id = C s σ := by
+-  ext i (j | j) <;> simp [basisA, cipherFlag, C, linear, one_apply, apply_ite (emb σ)]
++  ext i (j | j) <;> simp [basisA, cipherFlag, C, linear, Matrix.one_apply, apply_ite (emb σ)]
+ 
+ def seg : XCoord m ⊕ Unit → Coord m := Sum.map id (fun _ => 0)
+ 
+@@ -541,7 +541,7 @@
+     (flagH_front s v hu) (fun σ => pred_flag s v σ U t)
+   · intro σ
+     change (Act.mix s U t v).mat.map (emb σ) = _
+-    ext (i | i) (j | j) <;> simp [Act.mix, basisA, one_apply, apply_ite (emb σ)]
++    ext (i | i) (j | j) <;> simp [Act.mix, basisA, Matrix.one_apply, apply_ite (emb σ)]
+   · exact fun _ i => (Act.mix_h_mem s v ht hu (.inl i)).1
+ 
+ lemma tendsto_toll : Tendsto (fun D : ℕ => toll (-2 * log D) 1) atTop (𝓝 0) := by
+@@ -600,7 +600,7 @@
+   row i := by
+     funext j
+     rw [backward, Matrix.mul_apply, Fintype.sum_sum_type, add_comm]
+-    simp [one_apply, -Fintype.sum_sum_type, -Fin.sum_univ_two]
++    simp [Matrix.one_apply, -Fintype.sum_sum_type, -Fin.sum_univ_two]
+ 
+ variable (σ : K →+* ℂ)
+ 
+@@ -739,3 +739,5 @@
+   neg U t ε _ := GS.exists_neg s U t ε
+ 
+ end OAI.NumberTheory.Beal.Calibration
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Beal/Cone/Batch.lean
++++ b/OAI/NumberTheory/Beal/Cone/Batch.lean
+@@ -29,7 +29,7 @@
+ theorem Body.gen_sum {L : PriceModel} [Fintype I] {b : I → Body L X} {t : I → Fam L.K X}
+     (h : ∀ i, (b i).Gen (t i)) : (∑ i, b i).Gen (Fam.tpi t) := by
+   induction he : Fintype.card I using Nat.strong_induction_on generalizing I with
+-  | h n ih =>
++  | ind n ih =>
+     cases isEmpty_or_nonempty I with
+     | inl hempty =>
+       rw [Fintype.sum_empty]
+@@ -128,3 +128,5 @@
+ 
+ end Fam
+ end OAI.NumberTheory.Beal.Cone
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Beal/Cone/Geometry.lean
++++ b/OAI/NumberTheory/Beal/Cone/Geometry.lean
+@@ -2,6 +2,7 @@
+ 
+ public import OAI.NumberTheory.Beal.Cone.Sector
+ import OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry
++import Mathlib.Analysis.SpecialFunctions.Sqrt
+ 
+ /-!
+ ## Slope integration and sectorial widths
+@@ -378,3 +379,5 @@
+ 
+ end Sector
+ end OAI.NumberTheory.Beal.Cone
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Beal/Degree/Interpolation.lean
++++ b/OAI/NumberTheory/Beal/Degree/Interpolation.lean
+@@ -69,7 +69,7 @@
+     {ϖ : K} (hϖ : ϖ ∈ S) (hp : 0 < v ϖ) (hl : v ϖ < 1) (d : ℕ) :
+     ∃ s : Finset K, #s = d+1 ∧ (∀ x ∈ s, x ∈ S) ∧ Spread v (v ϖ ^ d) s := by
+   induction d using Nat.strong_induction_on with
+-  | h d ih =>
++  | ind d ih =>
+     obtain rfl | hd := d.eq_zero_or_pos
+     · exact ⟨{0}, by simp [Spread]⟩
+     obtain ⟨s₁, hc₁, hm₁, hp₁, hn₁⟩ :=
+@@ -153,3 +153,5 @@
+   exact prod_le_prod₀ (fun _ _ => v.nonneg _) (fun i _ => hw i _)
+ 
+ end OAI.NumberTheory.Beal.Degree
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Beal/Degree/Multinomial.lean
++++ b/OAI/NumberTheory/Beal/Degree/Multinomial.lean
+@@ -30,17 +30,17 @@
+   simp [e'] at this
+ 
+ theorem av_nat (hv : IsNonarchimedean v) (hp : p.Prime) (hl : v p < 1)
+-    {m : ℕ} (hm : m ≠ 0) : v m = v p ^ padicValNat p m := by
++    {m : ℕ} (hm : m ≠ 0) : v m = v p ^ multiplicity p m := by
+   have : Fact p.Prime := ⟨hp⟩
+   obtain ⟨e,k,hk,rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hm p hp.ne_one
+-  rw [padicValNat.mul (left_ne_zero_of_mul hm) (right_ne_zero_of_mul hm),
+-    padicValNat.pow, padicValNat.self hp.one_lt, padicValNat.eq_zero_of_not_dvd hk,
++  rw [Nat.multiplicity_mul (left_ne_zero_of_mul hm) (right_ne_zero_of_mul hm),
++    Nat.multiplicity_pow, Nat.multiplicity_self hp.one_lt, multiplicity_eq_zero_of_not_dvd hk,
+     mul_one, add_zero, Nat.cast_mul, Nat.cast_pow, map_mul, map_pow,
+     av_eq_one_of_coprime hv hl (hp.coprime_iff_not_dvd.mpr hk), mul_one]
+ 
+ end
+ 
+-private def defect (p m : ℕ) : ℝ := (m:ℝ) / (p-1) - padicValNat p m.factorial
++private def defect (p m : ℕ) : ℝ := (m:ℝ) / (p-1) - multiplicity p m.factorial
+ 
+ private theorem defect_nonneg (hp : p.Prime) (m : ℕ) : 0 ≤ defect p m := by
+   have : Fact p.Prime := ⟨hp⟩
+@@ -94,7 +94,7 @@
+ 
+ theorem vp_multinomial_le (hp : p.Prime) {ι : Type} (s : Finset ι) (f : ι → ℕ)
+     {t : ℝ} (ht : 0 < t) :
+-    (padicValNat p (Nat.multinomial s f):ℝ) ≤ #s * t + (∑ i ∈ s, (f i:ℝ))/t := by
++    (multiplicity p (Nat.multinomial s f):ℝ) ≤ #s * t + (∑ i ∈ s, (f i:ℝ))/t := by
+   have e := congrArg (fun n => n.factorization p) (Nat.multinomial_spec s f)
+   have hne (i) (_ : i ∈ s) := Nat.factorial_ne_zero (f i)
+   rw [Nat.factorization_mul (prod_ne_zero_iff.mpr hne) (Nat.multinomial_pos ..).ne',
+@@ -122,3 +122,5 @@
+   simpa only [exp_nat_mul, exp_log hvp] using exp_le_exp.mpr this
+ 
+ end OAI.NumberTheory.Beal.Degree
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Beal/Frobenius.lean
++++ b/OAI/NumberTheory/Beal/Frobenius.lean
+@@ -23,8 +23,7 @@
+   -- Similarly to the relative version in Transcendence/Arith/Place/Unramified.lean.
+   have : Finite (𝓞 K ⧸ v.asIdeal) := by
+     apply Nat.finite_of_card_ne_zero
+-    change Ideal.absNorm _ ≠ 0
+-    rw [v.absNorm_eq]
++    rw [← Ideal.absNorm_eq_natCard, v.absNorm_eq]
+     exact pow_ne_zero _ v.resPrime.property.ne_zero
+   let invariant := Algebra.isInvariant_of_isGalois ℤ ℚ K (𝓞 K)
+   have : Algebra.IsInvariant ℤ (𝓞 K) Gal(K/ℚ) := ⟨fun b hb =>
+@@ -36,6 +35,11 @@
+   suffices ∃ σ : Gal(K/ℚ), ∀ x : 𝓞 K, v.abv (σ x - (x : K) ^ v.resPrime.val) < 1 from
+     Classical.epsilon_spec this
+   refine ⟨σ, fun x => ?_⟩
+-  exact (v.abv_lt_one_iff (σ • x - x ^ v.resPrime.val)).mpr (hσ x)
++  apply (v.abv_lt_one_iff (σ • x - x ^ v.resPrime.val)).mpr
++  have hs := hσ x
++  rw [← Ideal.absNorm_eq_natCard] at hs
++  exact hs
+ 
+ end OAI.NumberTheory.Beal
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Beal/Jets/Cast.lean
++++ b/OAI/NumberTheory/Beal/Jets/Cast.lean
+@@ -27,10 +27,10 @@
+   exact (JBound.natCast p).exact VExact.self
+ 
+ theorem JExact.natCast {n : ℕ} (hn : n ≠ 0) :
+-    JExact (n : PadicAlgCl p) (padicValNat p n) (padicValNat p n - 1 : ℝ) := by
++    JExact (n : PadicAlgCl p) (multiplicity p n) (multiplicity p n - 1 : ℝ) := by
+   refine ⟨VExact.natCast hn, ?_⟩
+-  generalize hm : padicValNat p n = m
+-  obtain ⟨k,hk⟩ : p^m ∣ n := hm ▸ pow_padicValNat_dvd
++  generalize hm : multiplicity p n = m
++  obtain ⟨k,hk⟩ : p^m ∣ n := hm ▸ pow_multiplicity_dvd p n
+   rw [hk, Nat.cast_mul, Nat.cast_pow]
+   have h := (self (p:=p)).pow_loss m
+   have h' := h.bound.mul_loss ((JBound.natCast k).mono le_rfl (by norm_num))
+@@ -51,3 +51,5 @@
+   exact (intCast (by simpa using hn)).div_loss (natCast n.den_ne_zero)
+ 
+ end OAI.NumberTheory.Beal
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Beal/Jets/FontaineWitt.lean
++++ b/OAI/NumberTheory/Beal/Jets/FontaineWitt.lean
+@@ -5,6 +5,7 @@
+ 
+ public import OAI.NumberTheory.Beal.Jets.FontaineBase
+ import Mathlib.RingTheory.Perfectoid.FontaineTheta
++import Mathlib.RingTheory.AdicCompletion.Functoriality
+ import Mathlib.RingTheory.WittVector.DiscreteValuationRing
+ import OAI.NumberTheory.Transcendence.Arith.Local.Adic
+ 
+@@ -225,3 +226,5 @@
+   ⟨WittBuild.model p⟩
+ 
+ end OAI.NumberTheory.Beal.Jets
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Beal/Jets/Valuation.lean
++++ b/OAI/NumberTheory/Beal/Jets/Valuation.lean
+@@ -173,7 +173,7 @@
+     ← Int.cast_neg, Real.rpow_intCast]
+ 
+ theorem VExact.natCast {n : ℕ} (hn : n ≠ 0) :
+-    VExact p (n : PadicAlgCl p) (padicValNat p n) := by
++    VExact p (n : PadicAlgCl p) (multiplicity p n) := by
+   simpa only [map_natCast, Padic.valuation_natCast, Int.cast_natCast] using
+     VExact.padic (x := (n : ℚ_[p])) (by exact_mod_cast hn)
+ 
+@@ -188,7 +188,7 @@
+     VExact.padic (x := (n : ℚ_[p])) (by exact_mod_cast hn)
+ 
+ theorem VExact.self : VExact p (p : PadicAlgCl p) 1 := by
+-  simpa only [padicValNat.self hp.out.one_lt, Nat.cast_one] using
++  simpa only [Nat.multiplicity_self hp.out.one_lt, Nat.cast_one] using
+     VExact.natCast (p:=p) hp.out.ne_zero
+ 
+ theorem VExact.prime {q : ℕ} (hq : Nat.Prime q) :
+@@ -196,8 +196,10 @@
+   split
+   next h => subst q; exact VExact.self
+   next h =>
+-    have hv : padicValNat p q = 0 := padicValNat.eq_zero_of_not_dvd
++    have hv : multiplicity p q = 0 := multiplicity_eq_zero_of_not_dvd
+       ((Nat.prime_dvd_prime_iff_eq hp.out hq).not.mpr h)
+     simpa only [hv, Nat.cast_zero] using VExact.natCast (p:=p) hq.ne_zero
+ 
+ end OAI.NumberTheory.Beal
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Beal/PrimeEstimate/Disk.lean
++++ b/OAI/NumberTheory/Beal/PrimeEstimate/Disk.lean
+@@ -11,6 +11,9 @@
+ public import Mathlib.Analysis.Calculus.LogDeriv
+ public import Mathlib.Analysis.Complex.BorelCaratheodory
+ import Mathlib.Analysis.Complex.HasPrimitives
++
++-- Lean 4.36 port. Import the prerequisite analytic lemmas explicitly.
++import Mathlib.Analysis.Complex.RemovableSingularity
+ 
+ /-! # Local logarithmic derivative bounds
+ 
+--- a/OAI/NumberTheory/Beal/PrimeEstimate/Laplace.lean
++++ b/OAI/NumberTheory/Beal/PrimeEstimate/Laplace.lean
+@@ -2,6 +2,9 @@
+ 
+ public import Mathlib.NumberTheory.LSeries.SumCoeff
+ import Mathlib.Analysis.Calculus.ParametricIntegral
++
++-- Lean 4.36 port. Import the prerequisite analytic lemmas explicitly.
++import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+ 
+ /-! # Laplace transforms used for PNT
+ 
+--- a/OAI/NumberTheory/Beal/PrimeEstimate/Right.lean
++++ b/OAI/NumberTheory/Beal/PrimeEstimate/Right.lean
+@@ -20,8 +20,12 @@
+ def A (x : ℝ) : ℝ := ⌊Real.exp x⌋₊
+ 
+ lemma growth_A : Growth A 1 1 := by
++  -- Lean 4.36 port. Use monotonicity for measurability of the floor.
++  have mono : Monotone A := by
++    intro x y hxy
++    exact Nat.cast_le.mpr (Nat.floor_mono (Real.exp_monotone hxy))
++  refine ⟨mono.measurable, fun x _ => ?_⟩
+   unfold A
+-  refine ⟨by fun_prop, fun x _ => ?_⟩
+   rw [abs_of_nonneg (by positivity),one_mul,one_mul]
+   exact Nat.floor_le (by positivity)
+ 
+--- a/OAI/NumberTheory/Beal/Profile/RasterInterpolation.lean
++++ b/OAI/NumberTheory/Beal/Profile/RasterInterpolation.lean
+@@ -34,8 +34,8 @@
+       (h₀ : ∀ r, 0 < r → j r ≤ f r + t * d)
+       (h₁ : ∀ r, 0 < r → j r ≤ g r + (t - 1) * d) :
+       p (L.layer D S n j) := by
+-    have e : (0 : Plane) = (1 - t) • up (-(t * d)) + t • up (-((t - 1) * d)) := by
+-      rw [← up_mul, ← up_mul, ← up_add, show (1 - t) * (-(t * d)) + t * (-((t - 1) * d)) = 0 by ring, up_zero]
++    have e : (0 : Plane) = (1 - t) • Cone.up (-(t * d)) + t • Cone.up (-((t - 1) * d)) := by
++      rw [← Cone.up_mul, ← Cone.up_mul, ← Cone.up_add, show (1 - t) * (-(t * d)) + t * (-((t - 1) * d)) = 0 by ring, Cone.up_zero]
+     have h := Read.interp_read_shift hx (L.layer D S n j) e
+     rw [Probe.shift_zero, layer_shift hj, layer_shift hj] at h
+     exact h.mono
+@@ -43,7 +43,7 @@
+       (Probe.read_mono hx (layer_mono (hj.shift _) hg fun r hr => sub_le_iff_le_add.mpr (h₁ r hr)))
+       le_rfl
+   -- This gives the tap, since m is also bounded by the combination.
+-  have tap : p (Probe.tap (up m)) := by
++  have tap : p (Probe.tap (Cone.up m)) := by
+     obtain ⟨r, ea, eb, em, hr⟩ := (hf.near.and (hg.near.and (hh.near.and self_mem_nhdsWithin))).exists
+     have hm := hle r hr
+     rw [ea, eb, em] at hm
+@@ -86,3 +86,5 @@
+   rwa [layer_defect hh hj, Asymptotic.const_le]
+ 
+ end OAI.NumberTheory.Beal.LocalModel
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Beal/Segre/Grid.lean
++++ b/OAI/NumberTheory/Beal/Segre/Grid.lean
+@@ -228,10 +228,10 @@
+     ∃ M : Mesh, M.Fits g D t ∧ b < M.gain := by
+   let f (d : ℝ) := Real.log ((D.hi/2 - 4*d)/(D.lo/2 + 4*d)) * (t * (1 - 8*d/D.lo))
+   have hf : ContinuousAt f 0 := by
+-    have := D.pos
+-    have := D.hi_pos
++    have hlo := D.pos
++    have hhi := D.hi_pos
+     unfold f
+-    fun_prop (disch := simp; positivity)
++    fun_prop (disch := simp only [mul_zero, sub_zero, add_zero]; positivity)
+   have h0 : f 0 = D.len * t := by simp [f, Band.len, div_div_div_cancel_right₀ (show (2:ℝ) ≠ 0 by norm_num)]
+   obtain ⟨d,hd,h⟩ := ((eventually_small g D).and
+     (hf.continuousWithinAt.eventually (lt_mem_nhds (hb.trans_eq h0.symm)))).exists
+@@ -240,3 +240,5 @@
+ 
+ end Mesh
+ end OAI.NumberTheory.Beal.Segre
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Beal/Width/Shape.lean
++++ b/OAI/NumberTheory/Beal/Width/Shape.lean
+@@ -144,8 +144,9 @@
+ instance : Fintype (Res v) :=
+   @Fintype.ofFinite _ (Ideal.finiteQuotientOfFreeOfNeBot _ v.ne_bot)
+ 
+-theorem card : Fintype.card (Res v) = Ideal.absNorm v.asIdeal :=
+-  (Nat.card_eq_fintype_card (α := Res v)).symm
++theorem card : Fintype.card (Res v) = Ideal.absNorm v.asIdeal := by
++  rw [Ideal.absNorm_eq_natCard]
++  exact (Nat.card_eq_fintype_card (α := Res v)).symm
+ 
+ def red : 𝓞 K →+* Res v := Ideal.Quotient.mk v.asIdeal
+ 
+@@ -485,3 +486,5 @@
+   ring
+ 
+ end OAI.NumberTheory.Beal.Width
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Beal/Width/Sphere.lean
++++ b/OAI/NumberTheory/Beal/Width/Sphere.lean
+@@ -151,8 +151,8 @@
+     Complex.ofRealHom.mapMatrix ((Rmat K)ᵀ * Rmat K) =
+       (basisMatrix K)ᵀᴴ * (basisMatrix K)ᵀ := by
+   ext1 i j
+-  simp only [RingHom.mapMatrix_apply, map_apply, Complex.ofRealHom_eq_coe, mul_apply,
+-    conjTranspose_apply, transpose_apply, basis_apply]
++  rw [RingHom.mapMatrix_apply, map_apply, Complex.ofRealHom_eq_coe, Matrix.mul_apply, Matrix.mul_apply]
++  simp only [Matrix.conjTranspose_apply, Matrix.transpose_apply, basis_apply]
+   exact sum_fold K (base K i) (base K j)
+ 
+ private theorem Rmat_det [DecidableEq ΣK] :
+@@ -302,3 +302,5 @@
+     simp only [Nat.cast_mul, Nat.cast_ofNat, mul_assoc]
+ 
+ end OAI.NumberTheory.Beal.Width
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Admissible.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Admissible.lean
+@@ -43,8 +43,10 @@
+ abbrev Points (v : AbsoluteValue K ℝ) := {p : FlexPrice Plane v // Admissible H p}
+ 
+ instance : CompactSpace (Points H v) := by
+-  refine isCompact_iff_compactSpace.mp <| FlexPrice.isCompact_of_bddAbove ?_
+-    (fun L T => ⟨_, fun p hp => hp.1 L T⟩)
++  -- Lean 4.36 port: give the compactness criterion its set of prices explicitly.
++  refine isCompact_iff_compactSpace.mp <| FlexPrice.isCompact_of_bddAbove
++    (C := {p : FlexPrice Plane v | Admissible H p}) ?_
++    (fun L T => ⟨_, fun p (hp : Admissible H p) => hp.1 L T⟩)
+   change IsClosed {p : FlexPrice Plane v | Admissible H p}
+   simp only [Admissible, BelowCost, FlexPrice.Fold, Set.ofPred_and, Set.ofPred_forall]
+   refine IsClosed.inter ?_ (isClosed_iInter fun s => isClosed_iInter fun hs => ?_)
+@@ -152,3 +154,5 @@
+   ring
+ 
+ end OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Transcendence/Arith/Gauge/Exact.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Gauge/Exact.lean
+@@ -344,7 +344,7 @@
+     (N : ℕ) (hN : finrank K V ≤ N) :
+     -(finrank K V * (mean E + log N)) ≤ cost g := by
+   induction n : finrank K V using Nat.strong_induction_on generalizing V with
+-  | h n' ih =>
++  | ind n' ih =>
+     cases subsingleton_or_nontrivial V
+     · simp [cost_subsingleton, ← n, Module.finrank_zero_of_subsingleton]
+     obtain ⟨S,hS,hd⟩ := d.exists_line
+@@ -616,3 +616,5 @@
+     (fun v => ((hg.isGauge v).framed b).copies (hg.seminorm v))
+ 
+ end OAI.NumberTheory.Transcendence.Arith.Gauge
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Transcendence/Arith/Gauge/Minkowski.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Gauge/Minkowski.lean
+@@ -522,7 +522,7 @@
+       finrank K V * (t - baseLoss E - log N) - cost g ≤
+         logCount g (t + log (finrank K V + 1)) := by
+   induction hr : finrank K V using Nat.strong_induction_on generalizing V with
+-  | h n ih =>
++  | ind n ih =>
+     cases subsingleton_or_nontrivial V
+     · refine Eventually.of_forall fun t => ?_
+       rw [cost_subsingleton, ← hr, Module.finrank_zero_of_subsingleton,
+@@ -722,3 +722,5 @@
+   log_count hg := hg.abs_logCount
+ 
+ end OAI.NumberTheory.Transcendence.Arith.Gauge
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Transcendence/Arith/Geometry/Count.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Geometry/Count.lean
+@@ -1,4 +1,6 @@
+ module
++
++-- Modified to port to mathlib 4.36.0.
+ 
+ public import OAI.NumberTheory.Transcendence.Arith.Geometry.Lattice
+ public import OAI.NumberTheory.Transcendence.Arith.Geometry.Mahler
+@@ -698,7 +700,7 @@
+   have hu := b.isUnit_det c
+   rw [Basis.det_apply, ← isUnit_iff_isUnit_det] at hu
+   refine ⟨hu.unit, fun i j => ?_⟩
+-  rw [Units.val_mul, mul_apply]
++  erw [Units.val_mul, Matrix.mul_apply]
+   simp only [GeneralLinearGroup.map_apply, IsUnit.unit_spec, Basis.toMatrix_apply]
+   exact (mul_repr b g hb (c j) i).symm
+ 
+--- a/OAI/NumberTheory/Transcendence/Arith/Geometry/Lattice.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Geometry/Lattice.lean
+@@ -41,7 +41,7 @@
+   span := IsZLattice.span_top
+   finite t := ((finite_inter_discrete L
+     (Metric.isBounded_closedBall (x := (0 : E)) (r := t))).subset
+-      (fun x h => ⟨by simpa using h.2, h.1⟩)).image _
++      (fun x (h : x ∈ {y ∈ (L : Set E) | ‖y‖ ≤ t}) => ⟨by simpa using h.2, h.1⟩)).image _
+ 
+ lemma latticeMin_pos {i : ℕ} (hi : i < finrank ℝ E) : 0 < latticeMin L i := by
+   obtain ⟨x, _, hx, he⟩ := (discreteCost_lattice L).exists_eq hi
+@@ -92,3 +92,5 @@
+     (s ∩ L).ncard * ZLattice.covolume L volume ≤ volume.real t
+ 
+ end OAI.NumberTheory.Transcendence.Arith
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Transcendence/Arith/Local/Adic.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Local/Adic.lean
+@@ -1,4 +1,6 @@
+ module
++
++-- Modified to port to mathlib 4.36.0.
+ 
+ public import OAI.NumberTheory.Transcendence.Arith.Local.Basic
+ public import Mathlib.RingTheory.Henselian
+@@ -91,11 +93,11 @@
+ 
+ theorem henselianRing (hI : I ≠ ⊤) : HenselianRing (integers K) I := by
+   have him := le_maximalIdeal hI
+-  have hj : I ≤ Ideal.jacobson ⊥ := him.trans (jacobson_eq_maximalIdeal _ bot_ne_top).ge
++  have hj : I ≤ Ring.jacobson (integers K) := him.trans (ringJacobson_eq_maximalIdeal _).ge
+   refine ⟨hj, fun f hf a ha hu => ?_⟩
+   have : IsAdicComplete (Ideal.span {f.eval a}) (integers K) :=
+     isAdicComplete_span (mem_maximalIdeal_iff_norm.mp (him ha))
+-  have hl := isLocalHom_of_le_jacobson_bot I hj
++  have hl := isLocalHom_of_le_jacobson hj
+   obtain ⟨x, hx, hx'⟩ := HenselianRing.is_henselian f hf a
+     (Ideal.mem_span_singleton_self _) ((IsUnit.of_map (Ideal.Quotient.mk I) _ hu).map _)
+   exact ⟨x, hx, ((Ideal.span_singleton_le_iff_mem ..).mpr ha) hx'⟩
+--- a/OAI/NumberTheory/Transcendence/Arith/Local/Basic.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Local/Basic.lean
+@@ -1,4 +1,6 @@
+ module
++
++-- Modified to port to mathlib 4.36.0.
+ 
+ public import Mathlib.NumberTheory.Padics.Complex
+ public import Mathlib.NumberTheory.Padics.RingHoms
+@@ -412,8 +414,9 @@
+ 
+ /-- For comparison with Mathlib's valuation normalization. -/
+ theorem cp_norm_eq_valuation (x : ℂ_[p]) : ‖x‖ = ((Valued.v x : NNReal) : ℝ) := by
+-  rw [PadicComplex.norm_eq_norm, Valuation.norm_def, PadicComplex.RankOne.hom_eq_embedding,
+-    Valuation.embedding_restrict]
++  rw [PadicComplex.norm_eq_norm, Valuation.norm_def]
++  exact congrArg (fun y : NNReal => (y : ℝ))
++    (Valuation.embedding_restrict (PadicComplex.valued p).v x)
+ 
+ /-- Comparison with Mathlib's ring of integers (`𝓞_ℂ_[p]`). -/
+ theorem integers_cp : integers ℂ_[p] = 𝓞_ℂ_[p] := by
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
+@@ -1,4 +1,6 @@
+ module
++
++-- Modified to port to mathlib 4.36.0.
+ 
+ public import Mathlib.Topology.Algebra.Group.Units
+ public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+@@ -83,11 +85,11 @@
+ def deg : ℕ := v.e * v.f
+ 
+ lemma e_pos : 0 < v.e := by
+-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
++  let : AddMonoid.FG (𝓞 K) := AddGroup.fg_iff_addMonoid_fg.mp inferInstance
+   exact Ideal.ramificationIdx_pos ..
+ 
+ lemma f_pos : 0 < v.f := by
+-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
++  let : AddMonoid.FG (𝓞 K) := AddGroup.fg_iff_addMonoid_fg.mp inferInstance
+   exact Ideal.inertiaDeg_pos ..
+ 
+ lemma deg_pos : 0 < v.deg := Nat.mul_pos v.e_pos v.f_pos
+@@ -312,17 +314,23 @@
+     v.completionEquiv.surjective).mpr inferInstance
+ 
+ @[simp] lemma norm_algebraMap (x : K) :
+-    ‖algebraMap K v.Completion x‖ = v.abv x :=
+-  UniformSpace.Completion.norm_coe (WithAbs.toAbs v.abv x)
++    ‖algebraMap K v.Completion x‖ = v.abv x := by
++  change ‖algebraMap K v.abv.Completion x‖ = v.abv x
++  rw [AbsoluteValue.Completion.algebraMap_def]
++  exact AbsoluteValue.Completion.norm_coe (WithAbs.toAbs v.abv x)
+ 
+ lemma denseRange_algebraMap : DenseRange (algebraMap K v.Completion) := by
+   let e : v.abv.Completion ≃ᵢ v.Completion :=
+     ⟨v.completionEquiv.symm.toEquiv, Isometry.of_dist_eq fun _ _ => rfl⟩
+-  have h := e.surjective.denseRange.comp UniformSpace.Completion.denseRange_coe e.continuous
++  have h := e.surjective.denseRange.comp (AbsoluteValue.Completion.denseRange_coe v.abv)
++    e.continuous
+   intro x
+   apply closure_mono _ (h x)
+   rintro _ ⟨y, rfl⟩
+-  exact ⟨y.ofAbs, rfl⟩
++  refine ⟨y.ofAbs, v.completionEquiv.injective ?_⟩
++  change algebraMap K v.abv.Completion y.ofAbs = (y : v.abv.Completion)
++  rw [AbsoluteValue.Completion.algebraMap_def]
++  rfl
+ 
+ instance : NontriviallyNormedField v.Completion :=
+   ⟨by
+@@ -357,14 +365,20 @@
+ /-- Extend a norm-preserving embedding to completion. -/
+ def extend : v.Completion →+* F :=
+   (UniformSpace.Completion.extensionHom (f.comp (WithAbs.equiv v.abv).toRingHom)
+-    (v.isometry_comp_withAbs f hf).continuous).comp v.completionEquiv.toRingHom
++    (v.isometry_comp_withAbs f hf).continuous).comp
++      (AbsoluteValue.Completion.toCompletion.comp v.completionEquiv.toRingHom)
+ 
+ lemma extend_isometry : Isometry (v.extend f hf) :=
+-  (v.isometry_comp_withAbs f hf).completion_extension.comp v.completionEquiv_isometry
++  (v.isometry_comp_withAbs f hf).completion_extension.comp
++    ((AbsoluteValue.Completion.isometry_toCompletion v.abv).comp v.completionEquiv_isometry)
+ 
+ @[simp] lemma extend_apply (x : K) :
+-    v.extend f hf (algebraMap K v.Completion x) = f x :=
+-  UniformSpace.Completion.extensionHom_coe (f.comp (WithAbs.equiv v.abv).toRingHom)
++    v.extend f hf (algebraMap K v.Completion x) = f x := by
++  rw [extend, RingHom.comp_apply, RingHom.comp_apply]
++  rw [show v.completionEquiv.toRingHom (algebraMap K v.Completion x) =
++    algebraMap K v.abv.Completion x by rfl]
++  rw [AbsoluteValue.Completion.toCompletion_algebraMap]
++  exact UniformSpace.Completion.extensionHom_coe (f.comp (WithAbs.equiv v.abv).toRingHom)
+     (v.isometry_comp_withAbs f hf).continuous (WithAbs.toAbs v.abv x)
+ 
+ @[simp] lemma norm_extend (x : v.Completion) :
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Infinity.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Infinity.lean
+@@ -1,4 +1,6 @@
+ module
++
++-- Modified to port to mathlib 4.36.0.
+ 
+ public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
+ public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
+@@ -30,7 +32,7 @@
+ 
+ def equivMathlib :
+     (Place.inf v).Completion ≃ₐ[K] v.Completion where
+-  __ := (Place.inf v).completionEquiv.trans (InfinitePlace.Completion.equiv v).symm
++  __ := (Place.inf v).completionEquiv
+   commutes' _ := rfl
+ 
+ lemma isometry_equivMathlib : Isometry (equivMathlib v) :=
+@@ -43,8 +45,10 @@
+   (InfinitePlace.Completion.isometry_extensionEmbedding v).comp (isometry_equivMathlib v)
+ 
+ @[simp] lemma embedding_algebraMap (x : K) :
+-    embedding v (algebraMap K (Place.inf v).Completion x) = v.embedding x :=
+-  InfinitePlace.Completion.extensionEmbedding_coe v (WithAbs.toAbs v.val x)
++    embedding v (algebraMap K (Place.inf v).Completion x) = v.embedding x := by
++  change InfinitePlace.Completion.extensionEmbedding v (algebraMap K v.val.Completion x) = _
++  rw [AbsoluteValue.Completion.algebraMap_def]
++  exact InfinitePlace.Completion.extensionEmbedding_coe v (WithAbs.toAbs v.val x)
+ 
+ @[simp] lemma norm_embedding (x) : ‖embedding v x‖ = ‖x‖ :=
+   (isometry_embedding v).norm_map_of_map_zero (map_zero _) x
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
+@@ -1,4 +1,6 @@
+ module
++
++-- Modified to port to mathlib 4.36.0.
+ 
+ public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
+ import Mathlib.RingTheory.Valuation.Integral
+@@ -59,7 +61,7 @@
+ private lemma toNNReal_exp {b : ℝ≥0} (hb : b ≠ 0) (n : ℤ) :
+     (WithZeroMulInt.toNNReal hb (exp n) : ℝ) = (b : ℝ) ^ n := by
+   rw [WithZeroMulInt.toNNReal_neg_apply _ (by simp), NNReal.coe_zpow]
+-  simp [WithZero.exp]
++  rw [WithZero.log_exp]
+ 
+ @[simp] lemma valToReal_zero : v.valToReal 0 = 0 := rfl
+ 
+--- a/OAI/NumberTheory/Transcendence/MatrixApprox/PiKronecker.lean
++++ b/OAI/NumberTheory/Transcendence/MatrixApprox/PiKronecker.lean
+@@ -225,20 +225,21 @@
+ section
+ variable [CommSemiring R]
+ 
++-- Lean 4.36 port. Ordinary multilinear maps now use the identity ring homomorphism.
+ /-- Multilinear tensoring. -/
+-def piKVecMulti : MultilinearMap R (fun i => μ i → R) ((∀ i, μ i) → R) where
++def piKVecMulti : MultilinearMap (RingHom.id R) (fun i => μ i → R) ((∀ i, μ i) → R) where
+   toFun := piKVec
+   map_update_add' _ _ _ _ := by
+     funext
+     simp only [Pi.add_apply, piKVec_update, add_mul]
+   map_update_smul' _ _ _ _ := by
+     funext
+-    simp only [Pi.smul_apply, piKVec_update, smul_mul_assoc]
++    simp only [Pi.smul_apply, piKVec_update, smul_mul_assoc, RingHom.id_apply]
+ 
+ theorem piKVecMulti_apply (v : ∀ i, μ i → R) : piKVecMulti v = piKVec v := rfl
+ 
+ /-- Kronecker product as a multilinear map of its factors. -/
+-def piKroneckerMulti : MultilinearMap R (fun i => Matrix (μ i) (ν i) R)
++def piKroneckerMulti : MultilinearMap (RingHom.id R) (fun i => Matrix (μ i) (ν i) R)
+     (Matrix (∀ i, μ i) (∀ i, ν i) R) where
+   toFun := piKronecker
+   map_update_add' _ _ _ _ := by
+@@ -246,7 +247,7 @@
+     ext
+     exact add_mul _ _ _
+   map_update_smul' _ _ _ _ := by
+-    simp only [piKronecker_update]
++    simp only [piKronecker_update, RingHom.id_apply]
+     ext
+     exact mul_assoc _ _ _
+ 
+@@ -356,10 +357,10 @@
+ variable {E : Type*} [AddCommMonoid E] [Module R E]
+ 
+ /-- Linearization. -/
+-def piKVecLift : MultilinearMap R (fun i => μ i → R) E ≃ₗ[R] (((∀ i, μ i) → R) →ₗ[R] E) :=
++def piKVecLift : MultilinearMap (RingHom.id R) (fun i => μ i → R) E ≃ₗ[R] (((∀ i, μ i) → R) →ₗ[R] E) :=
+   PiTensorProduct.lift.trans (piKVecEquiv.arrowCongr (LinearEquiv.refl _ _))
+ 
+-theorem piKVecLift_piKVec (f : MultilinearMap R (fun i => μ i → R) E) (v : ∀ i, μ i → R) :
++theorem piKVecLift_piKVec (f : MultilinearMap (RingHom.id R) (fun i => μ i → R) E) (v : ∀ i, μ i → R) :
+     piKVecLift f (piKVec v) = f v := by
+   change PiTensorProduct.lift f (piKVecEquiv.symm _) = _
+   rw [piKVecEquiv_symm_piKVec, PiTensorProduct.lift.tprod]
+--- a/OAI/NumberTheory/Transcendence/Schanuel/Cube/Geodesic.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/Cube/Geodesic.lean
+@@ -70,8 +70,10 @@
+       |>.ultrafilter_le_nhds (F.map P) (le_principal_iff.mpr bound)
+     exact ⟨_, ((Price.continuous_eval y).tendsto q).comp (show Tendsto P F (𝓝 q) from h)⟩
+   choose p hp using lim
++  -- Lean 4.36 port: specify the inducing projection on Price explicitly.
++  have hi : IsInducing (fun q : Price K S => (q : Obj K S → ℝ)) := ⟨rfl⟩
+   exact ⟨⟨p, Price.closed.mem_of_tendsto (tendsto_pi_nhds.mpr hp) (Eventually.of_forall Price.spec)⟩,
+-    tendsto_id'.mp (IsInducing.subtypeVal.tendsto_nhds_iff.mpr (tendsto_pi_nhds.mpr hp))⟩
++    tendsto_id'.mp (hi.tendsto_nhds_iff.mpr (tendsto_pi_nhds.mpr hp))⟩
+ 
+ /-- Stretch, with incidence conclusion. -/
+ theorem stretch [Finite S] [Nonempty S] [Finite T] [Nonempty T]
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Boundary.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Boundary.lean
+@@ -170,7 +170,10 @@
+   obtain ⟨d,c,y, gap, hd, hy⟩ := seed_coupon p hg one
+   let near := U ∩ {q | q.pay d < q.pay c + (γ - 1) ∧ q.pay c + (γ - 10) < q.pay y}
+   have near_mem : near ∈ 𝓝 p := by
+-    refine inter_mem mem (inter_mem ?_ ?_)
++    -- Lean 4.36 port: split the conjunction into sets before applying inter_mem.
++    refine inter_mem mem ?_
++    rw [Set.setOf_and]
++    refine inter_mem ?_ ?_
+     · exact (isOpen_lt (Price.pay_continuous d)
+         ((Price.pay_continuous c).add continuous_const)).mem_nhds hd
+     · exact (isOpen_lt ((Price.pay_continuous c).add continuous_const)
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean
+@@ -28,7 +28,8 @@
+ /-- Gordan's lemma, here with a single inequality. -/
+ theorem fg_cut (w : M →* Multiplicative ℤ) {P : Submonoid M} (hP : P.FG) :
+     (cut w P).FG := by
+-  obtain ⟨s, rfl⟩ := hP
++  -- Lean 4.36 port: FG generators now come from the IsMulFG equivalence.
++  obtain ⟨s, rfl⟩ := Submonoid.isMulFG_iff.mp hP
+   -- Use multiplicity vectors on s plus a slot for leftover weight.
+   let G := Multiplicative (Option s → ℕ)
+   have : WellQuasiOrderedLE G := inferInstanceAs (WellQuasiOrderedLE (Option s → ℕ))
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean
+@@ -107,7 +107,8 @@
+       Submonoid.closure_le.mpr Set.inter_subset_right,
+       c, fun n x hx => g (ofAdd n, x) (words_iff.mp hx)⟩
+     have f := fs.inter_of_left (P.bank b)
+-    exact ⟨f.toFinset, by rw [f.coe_toFinset]; rfl⟩
++    -- Lean 4.36 port: convert the generating set to the new IsMulFG form.
++    exact Submonoid.isMulFG_iff.mpr ⟨f.toFinset, by rw [f.coe_toFinset]; rfl⟩
+   · rintro _ ⟨⟨n,x⟩, ⟨hx, hn⟩, rfl⟩
+     obtain ⟨c, h⟩ := (hb n x hx).liquid
+     obtain ⟨s, fs, g⟩ := cash (δ:=δ) (c:=c) hn h
+@@ -135,7 +136,7 @@
+       (∀ n x, (n,x) ∈ B → ∀ i, P.price i x ≤ n * b i) ∧
+       ∀ n x j, issues M n x j → 0 ≤ j → x ∈ Words B n := by
+   let w : GradedTensor K S →* _ := MonoidHom.snd _ _
+-  obtain ⟨s, hs⟩ := fg_cut w fg
++  obtain ⟨s, hs⟩ := Submonoid.isMulFG_iff.mp (fg_cut w fg)
+   let B : Alpha K S := (fun t => (toAdd t.1.1, t.1.2)) '' (s : Set (GradedTensor K S))
+   have good (t) (ht : t ∈ (s : Set (GradedTensor K S))) :
+       t ∈ P.bank b ∧ 0 ≤ toAdd t.2 := by
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Basic.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Basic.lean
+@@ -269,8 +269,10 @@
+   (continuous_apply x).comp continuous_val
+ 
+ lemma continuous_of {A : Type*} [TopologicalSpace A] {f : A → Price K S}
+-    (h : ∀ x, Continuous (fun a => f a x)) : Continuous f :=
+-  IsInducing.subtypeVal.continuous_iff.mpr (continuous_pi h)
++    (h : ∀ x, Continuous (fun a => f a x)) : Continuous f := by
++  -- Lean 4.36 port: expose the subtype before applying the inducing criterion.
++  have hi : IsInducing (fun p : Price K S => (p : Obj K S → ℝ)) := ⟨rfl⟩
++  exact hi.continuous_iff.mpr (continuous_pi h)
+ 
+ lemma continuous_pull (f : S → S') : Continuous (fun p : Price K S' => p.pull f) :=
+   continuous_of (fun _ => continuous_eval _)
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Tensor.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Tensor.lean
+@@ -149,7 +149,7 @@
+     (pi R).obj = ∏ i, (R i).obj := by
+   classical
+   induction hn : Fintype.card I using Nat.strong_induction_on generalizing I with
+-  | h n ih =>
++  | ind n ih =>
+     rcases isEmpty_or_nonempty I with he | ⟨⟨i⟩⟩
+     · rw [Fintype.prod_empty, ← one_obj, obj_eq]
+       exact .inl ⟨Equiv.ofUnique _ _, fun _ _ _ _ => trivial,
+@@ -530,3 +530,5 @@
+   rfl
+ 
+ end OAI.NumberTheory.Transcendence.Schanuel.TensorPrice
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Transcendence/Schanuel/ThermalPrice/Operator.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/ThermalPrice/Operator.lean
+@@ -175,7 +175,7 @@
+     {M : ∀ i, Matrix (A i) (B i) ℂ} {a : I → ℝ} (h : ∀ i, Op (M i) (a i)) :
+     Op (Matrix.of (fun (x : ∀ i, A i) (y : ∀ i, B i) => ∏ i, M i (x i) (y i))) (∏ i, a i) := by
+   induction hn : Fintype.card I using Nat.strong_induction_on generalizing I with
+-  | h n IH =>
++  | ind n IH =>
+     rcases isEmpty_or_nonempty I with e|hne
+     · simp only [Finset.univ_eq_empty, Finset.prod_empty]
+       refine Op.of_sq zero_le_one fun v => ?_
+@@ -192,3 +192,5 @@
+       exact Fintype.prod_eq_mul_prod_subtype_ne (fun j => M j (x j) (y j)) i
+ 
+ end OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
+--- a/OAI/NumberTheory/Transcendence/Shared/Batcher.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/Batcher.lean
+@@ -1,4 +1,6 @@
+ module
++
++-- Lean 4.36 port: use explicit xor associativity in the partner identities.
+ 
+ public import Mathlib.Data.Fin.Tuple.Basic
+ public import Mathlib.Order.MinMax
+@@ -410,12 +412,12 @@
+ def partner (j x : ℕ) : ℕ := x ^^^ 2 ^ j
+ 
+ @[simp] theorem partner_partner (j x : ℕ) : partner j (partner j x) = x :=
+-  Nat.xor_xor_cancel_right x (2 ^ j)
++  by simp only [partner, Nat.xor_assoc, Nat.xor_self, Nat.xor_zero]
+ 
+ theorem partner_ne (j x : ℕ) : partner j x ≠ x := by
+   intro heq
+   have h := congrArg (fun y ↦ x ^^^ y) heq
+-  simp [partner] at h
++  simp [partner, ← Nat.xor_assoc] at h
+ 
+ /-- A comparator partner is a valid position in the same power-of-two array. -/
+ theorem partner_lt {b j x : ℕ} (hx : x < 2 ^ b) (hj : j < b) : partner j x < 2 ^ b :=
+--- a/OAI/NumberTheory/Transcendence/Shared/Compound.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/Compound.lean
+@@ -1,4 +1,6 @@
+ module
++
++-- Lean 4.36 port: qualify the protected matrix multiplication lemma.
+ 
+ public import Mathlib.Data.Set.PowersetCard
+ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+@@ -233,7 +235,7 @@
+ theorem det_mul_expand_cols [Fintype n] [DecidableEq m] [Fintype m]
+     (A : Matrix m n R) (B : Matrix n m R) :
+     (A * B).det = ∑ x : m → n, (A.submatrix id x).det * ∏ i, B (x i) i := by
+-  simp only [det_apply', mul_apply, Fintype.prod_sum, Finset.prod_mul_distrib, Finset.mul_sum,
++  simp only [det_apply', Matrix.mul_apply, Fintype.prod_sum, Finset.prod_mul_distrib, Finset.mul_sum,
+     Finset.sum_mul, submatrix_apply, id_eq, mul_assoc]
+   rw [Finset.sum_comm]
+ 
+--- a/OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Kernel.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Kernel.lean
+@@ -1,4 +1,6 @@
+ module
++
++-- Lean 4.36 port: expand Finsupp.single and use the current mapDomain lemma.
+ 
+ public import OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Wick
+ public import Mathlib.RingTheory.PowerSeries.WellKnown
+@@ -246,7 +248,7 @@
+   refine ⟨fun N ↦ approxPoly k c (N-d), fun N ↦ trimPole_eq_embed _ _ _ _, fun n ↦ ?_⟩
+   filter_upwards [eventually_ge_atTop (n+d+1)] with N hN
+   have hn : n < N-d := by omega
+-  simp [approxPoly, Polynomial.coeff_monomial, hn]
++  simp [approxPoly, Polynomial.coeff_monomial, Finsupp.single_apply, hn]
+ 
+ private theorem coeff_toLaurent_nat (P : Polynomial ℤ) (n : ℕ) :
+     P.toLaurent.coeff n = P.coeff n := by
+@@ -256,7 +258,7 @@
+ private theorem coeff_toLaurent_neg (P : Polynomial ℤ) (n : ℕ) :
+     P.toLaurent.coeff (.negSucc n) = 0 := by
+   rw [LaurentPolynomial.coeff_toLaurent]
+-  apply Finsupp.mapDomain_of_not_mem_image_support
++  apply Finsupp.mapDomain_of_notMem_image_support
+   rintro ⟨a, _, ha⟩
+   change (a:ℤ) = .negSucc n at ha
+   omega
+--- a/OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Rigidity.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Rigidity.lean
+@@ -1,4 +1,6 @@
+ module
++
++-- Lean 4.36 port: specify the product subset before using its projections.
+ 
+ import Mathlib.Analysis.Calculus.Deriv.Slope
+ import Mathlib.Analysis.Calculus.FDeriv.Norm
+@@ -241,7 +243,10 @@
+   have hp : (f, g) ∈ closure (convexHull ℝ (S ×ˢ S)) := by
+     rw [convexHull_prod, closure_prod_eq]
+     exact ⟨hf, hg⟩
+-  exact closure_minimal (convexHull_min (fun p hp ↦ h p.1 hp.1 p.2 hp.2) hc) hclosed hp
++  have hsub : S ×ˢ S ⊆ A := by
++    intro p hmem
++    exact h p.1 hmem.1 p.2 hmem.2
++  exact closure_minimal (convexHull_min hsub hc) hclosed hp
+ 
+ variable [FiniteDimensional ℝ E] [Nontrivial E]
+ 
+--- a/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean
++++ b/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean
+@@ -2,7 +2,9 @@
+ 
+ public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostNetwork
+ public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic
+-public import Mathlib.Data.Prod.Lex
++-- Lean 4.36 port: use the renamed lex module and import finite maxima explicitly.
++public import Mathlib.Order.Prod.Lex.Basic
++import Mathlib.Data.Finset.Max
+ import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound
+ 
+ /-!
+--- a/OAI/NumberTheory/Transcendence/Tensor/Tropical/Object.lean
++++ b/OAI/NumberTheory/Transcendence/Tensor/Tropical/Object.lean
+@@ -129,7 +129,7 @@
+     (pi R).obj = ∏ i, (R i).obj := by
+   classical
+   induction hn : Fintype.card I using Nat.strong_induction_on generalizing I with
+-  | h n ih =>
++  | ind n ih =>
+     rcases isEmpty_or_nonempty I with he | ⟨⟨i⟩⟩
+     · rw [Fintype.prod_empty, ← one_obj, obj_eq]
+       exact ⟨Equiv.ofUnique _ _, fun _ _ _ _ => trivial,
+@@ -692,3 +692,5 @@
+ end Realizes
+ 
+ end OAI.NumberTheory.Transcendence.Tensor.Tropical
++
++-- Modified for the Lean 4.36.0 and mathlib 4.36.0 port of factorial separation.
