@@ -8,8 +8,8 @@ project:
     combines a signed height estimate with finite certificates. It gives
     the complete list of nonnegative pairs satisfying n! + 1 = m² as
     (4, 5), (5, 11), and (7, 71).
-  authors: ["Chris Tavolieri"]
-  responsible_maintainers: ["Chris Tavolieri"]
+  authors: ["C. T. Terrapin"]
+  responsible_maintainers: ["C. T. Terrapin"]
   license: "Apache-2.0"
 classification:
   arxiv: ["math.NT"]
@@ -76,13 +76,13 @@ automation:
         They used Lean 4.34.1 and 4.36.0, mathlib, generated finite checks,
         compiler diagnostics, axiom inspection, and a Lean kernel replay.
       prompting_notes: >-
-        Chris Tavolieri selected the factorial separation question arising from
+        C. T. Terrapin selected the factorial separation question arising from
         the Brocard–Ramanujan investigation and requested a complete Lean proof.
       cost:
         spend_usd: "not tracked"
         hardware: "x86_64 Linux"
   notes: >-
-    Chris Tavolieri directed the project. AI generated the new proof code and
+    C. T. Terrapin directed the project. AI generated the new proof code and
     documentation and performed the recorded computational checks. No claim of
     independent human mathematical review or hand-written Lean is made.
 fidelity:

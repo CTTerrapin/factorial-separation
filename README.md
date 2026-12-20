@@ -1,5 +1,7 @@
 # Factorial separation in Lean 4
 
+[Read the pseudonymous PDF](Factorial_Separation_v2.pdf). The current reading copy uses the project author's pseudonym; the mathematical content and verification record are unchanged. Its checksum is in [READING_COPY_SHA256SUMS.txt](READING_COPY_SHA256SUMS.txt).
+
 **Theorem.** For every integer n ≥ 8 and integers m, k ≥ 2, the absolute difference |n! − mᵏ| is strictly greater than n.
 
 **Corollary.** For nonnegative integers n and m, the equation n! + 1 = m² holds exactly for (4, 5), (5, 11) and (7, 71).
@@ -71,7 +73,7 @@ The formal result gives the strict gap greater than n. It makes no general claim
 
 ## Sources and disclosure
 
-Chris Tavolieri is the human project author and responsible maintainer. He selected the problem and directed the work. OpenAI Codex agents developed the argument, generated and debugged the new Lean code, ran the checks and prepared this documentation. There is no claim to priority for the mathematical result or its formalization.
+C. T. Terrapin is the human project author and responsible maintainer. He selected the problem and directed the work. OpenAI Codex agents developed the argument, generated and debugged the new Lean code, ran the checks and prepared this documentation. There is no claim to priority for the mathematical result or its formalization.
 
 - Valmir Krasniqi, [The Factorial Separation Conjecture](https://arxiv.org/abs/2610.25661), Conjecture 1.1.
 - Alex Berish, [A Lean 4 proof of the Brocard–Ramanujan problem (Erdős 398)](https://doi.org/10.5281/zenodo.25234335), and the [signed estimate and weight argument](https://github.com/alex-berish/maths/tree/main/brocard-ramanujan). See [NOTICE](NOTICE) for the precise adaptations.
