@@ -1,0 +1,7 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": ["FactorialSeparation.separation", "FactorialSeparation.brocard_pairs"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

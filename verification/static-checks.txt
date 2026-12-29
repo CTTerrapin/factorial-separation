@@ -1,0 +1,12 @@
+Local static checks, 16 December 2026
+PalomarSubmission snapshot 371b10270cd842146ac1d535cfa756092da526ff
+The validator functions ran locally against the source tree and pinned mathlib metadata.
+Separate tests cover compilation and proof checking. This record is independent of any registry verdict.
+
+PASS Source requirements 929 Lean files
+PASS Metadata and classification 5 sources, {'arxiv': ['math.NT'], 'msc2020': ['11D61', '11Y50']}, 0 declared ORCIDs
+PASS Lake layout and Git pins 9 packages, 24 Lake libraries
+PASS Comparator config and matching header text FactorialSeparation.separation, FactorialSeparation.brocard_pairs
+PASS Root license file LICENSE matches system Apache-2.0 apart from edge whitespace
+PASS Toolchain minimum v4.36.0
+PASS Optional local Mathlib metadata comparison leanprover/lean4:v4.36.0, 8 attached Mathlib dependencies, same GitHub repository URLs and revisions

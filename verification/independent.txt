@@ -1,0 +1,33 @@
+Local independent kernel replay, 16 December 2026
+Binary from leanprover/lean4 v4.37.0-rc2 for a Lean 4.36.0 export.
+PalomarSubmission checker-revisions.json at 371b10270cd842146ac1d535cfa756092da526ff.
+Linux archive SHA-256 21f6c1950765a2fcfd34d9925904fe0032f85ca0601df147037b38b3fe0a1ce6
+con-leche SHA-256 4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06
+Solution export SHA-256 4fd6037c5fe4a2ee091b6486a39db35d67e60e11a7f086d4e8378ef4cd8e89ff
+From the project directory, after running bash verify.sh, the equivalent command is
+con-leche --verified --jobs=4 --progress=20s .lake/review/RegistrySolution.ndjson
+
+The separate con-ron spot checks covered individual square batches. The full
+independent replay below uses con-leche. This is a local run outside Palomar.
+The export has 120,307 records. It groups inductive types with their constructors
+and recursors, and includes additional primitives requested by the comparison.
+The inspection in dependencies.txt counts 122,693 individual declarations reached
+from the theorem names in the Lean environment. The two counts use different units.
+
+con-leche: reading project/.lake/review/RegistrySolution.ndjson
+con-leche: parse done: 120307 fold records — the file's 120307, 0 built-in prelude records synthesised t=10.3s (parse 10.3s)
+con-leche: checking: 120307 declarations on 4 workers t=10.3s
+con-leche: check 46005 (38%) t=30.3s busy=3/4
+con-leche: check 46343 (38%) t=50.3s busy=3/4
+con-leche: check 46580 (38%) t=70.6s busy=3/4
+con-leche: check 46801 (38%) t=90.8s busy=3/4
+con-leche: check 46947 (39%) t=111.4s busy=3/4
+con-leche: check 47100 (39%) t=131.5s busy=3/4
+con-leche: check 47236 (39%) t=151.5s busy=3/4
+con-leche: check 104116 (86%) t=171.5s busy=3/4
+con-leche: check done: 120307 declarations t=181.7s (check 171.4s)
+con-leche: done: parse 10.3s, check 171.4s, 4 workers t=181.7s
+con-leche: stats: phases: parse 10.3s (index 0.1s), check 171.4s
+con-leche: stats: check pool: 171.442s wall, 4 workers, 120307 records, busy 685.156s (99.9%); tail 0.073s after the last start, 4 busy then, 0.077s worker-time in it (26.3%)
+con-leche: stats: peak RSS 2.30 GiB
+con-leche: accepted 120307 declarations (--verified)

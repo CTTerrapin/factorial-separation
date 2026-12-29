@@ -1,0 +1,11 @@
+Source: https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Arxiv/%C2%AB2610.25661%C2%BB/FactorialSeparation/
+SHA-256 of the retrieved question file: 221a945170c40be1c2635c87dc0da75d136fc6686acfbb726c45598c0f176410
+
+Namespace: Arxiv.«2610.25661»
+The following declaration header is identical in the retrieved file and Solution.lean.
+
+theorem factorial_separation (n m k : ℕ) (hn : 8 ≤ n) (hm : 2 ≤ m) (hk : 2 ≤ k) :
+    (n : ℤ) < |(n.factorial : ℤ) - (m : ℤ) ^ k|
+
+Audit.lean also checks the proposition by type with explicit Nat and Int.
+The project does not import the question module.

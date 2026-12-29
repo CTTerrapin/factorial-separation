@@ -1,0 +1,18 @@
+Permitted axiom: propext
+Permitted axiom: Quot.sound
+Permitted axiom: Classical.choice
+Dependency modules: 785 OAI, 4 Brocard
+Reachable: OAI.NumberTheory.Beal.Spectral.inequality
+Reachable: Separation.signed_height
+Reachable: Separation.of_height
+Reachable: Separation.square_small
+Reachable: Separation.cube_large
+Reachable: Separation.cube_prime_small
+Reachable: Separation.cube_power_small
+Reachable: Separation.power_small
+Reachable: Separation.prime_small
+Reachable: Separation.power_large
+Reachable: Separation.square_large
+Reachable: Separation.shift_form
+Reachable square windows: 96
+Reachable declarations: 122693

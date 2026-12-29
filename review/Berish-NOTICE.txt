@@ -1,0 +1,20 @@
+Brocard–Ramanujan: the factorials one less than a square
+Alex Berish, Azerite Labs (2026)
+ORCID 0009-0000-5039-8668
+https://github.com/alex-berish/maths/tree/main/brocard-ramanujan
+
+The original Lean proof and support code in this project are distributed
+under the Apache License, Version 2.0. See LICENSE.
+
+This distribution includes unmodified source files from OpenAI's
+mathematical formalizations under OAI/, with their own notices and licence.
+Source: https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean
+The full list is in upstream-files.txt. See OAI/LICENSE.
+
+The separate dihedral preprint (https://doi.org/10.5281/zenodo.25230146)
+is not included in this software release. Its licence is unchanged.
+
+The research was directed by Alex Berish. OpenAI Codex helped develop the
+mathematical argument, wrote the Lean proof and support code, and prepared
+and ran verification checks. Attribution of these dependencies and tools
+does not imply endorsement of this release.
